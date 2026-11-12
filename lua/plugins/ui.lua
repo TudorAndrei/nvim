@@ -116,9 +116,6 @@ return {
     end,
   },
   {
-    "folke/lsp-colors.nvim",
-  },
-  {
     "akinsho/bufferline.nvim",
     opts = {
       options = {
@@ -128,22 +125,6 @@ return {
         separator_style = { "|" },
         offsets = { { filetype = "NvimTree", text = "File Explorer", text_align = "center" } },
         show_tab_indicators = true,
-      },
-    },
-  },
-  {
-    "windwp/nvim-autopairs",
-    opts = {
-      enable_check_bracket_line = false,
-    },
-  },
-  {
-    "catgoose/nvim-colorizer.lua",
-    event = "LazyFile",
-    ft = { "html" },
-    opts = {
-      html = {
-        mode = "foreground",
       },
     },
   },

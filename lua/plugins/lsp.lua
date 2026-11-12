@@ -5,7 +5,6 @@ vim.diagnostic.config({
 })
 
 return {
-  { "lepture/vim-jinja" },
   {
     "neovim/nvim-lspconfig",
     opts = {
