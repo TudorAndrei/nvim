@@ -53,5 +53,4 @@ return {
       },
     },
   },
-  { "nathom/tmux.nvim" },
 }

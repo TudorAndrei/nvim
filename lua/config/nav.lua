@@ -1,48 +1,29 @@
 local M = {}
 
 local wincmds = { left = "h", down = "j", up = "k", right = "l" }
+local tmux_flags = { left = "-L", down = "-D", up = "-U", right = "-R" }
 
 local function set(name)
   return vim.env[name] ~= nil and vim.env[name] ~= ""
 end
 
-local function in_herdr()
-  return set("HERDR_PANE_ID")
-end
-
-local function in_rex()
-  return set("REX_BLOCK") and not set("TMUX")
-end
-
-local function moved_inside(dir)
+function M.move(dir)
   local prev = vim.api.nvim_get_current_win()
   vim.cmd("wincmd " .. wincmds[dir])
-  return vim.api.nvim_get_current_win() ~= prev
-end
-
-function M.move(dir)
-  if in_herdr() then
-    if moved_inside(dir) then
-      return
-    end
-    local herdr = vim.env.HERDR_BIN_PATH
-    if herdr == nil or herdr == "" then
-      herdr = "herdr"
-    end
-    vim.fn.system({ herdr, "pane", "focus", "--direction", dir, "--pane", vim.env.HERDR_PANE_ID })
+  if vim.api.nvim_get_current_win() ~= prev then
     return
   end
 
-  if in_rex() then
-    if moved_inside(dir) then
-      return
-    end
+  if set("HERDR_PANE_ID") then
+    local herdr = set("HERDR_BIN_PATH") and vim.env.HERDR_BIN_PATH or "herdr"
+    vim.fn.system({ herdr, "pane", "focus", "--direction", dir, "--pane", vim.env.HERDR_PANE_ID })
+  elseif set("TMUX") then
+    local at_edge = "#{pane_at_" .. (dir == "down" and "bottom" or dir == "up" and "top" or dir) .. "}"
+    vim.fn.system({ "tmux", "if-shell", "-F", at_edge, "", "select-pane " .. tmux_flags[dir] })
+  elseif set("REX_BLOCK") then
     local rex = set("REX_BIN_DIR") and (vim.env.REX_BIN_DIR .. "/rex") or "rex"
     vim.fn.system({ rex, "focus", dir })
-    return
   end
-
-  require("tmux")["move_" .. dir]()
 end
 
 return M
