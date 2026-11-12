@@ -34,20 +34,6 @@ local diagnostics = {
   always_visible = false,
 }
 
-local function getWords()
-  if vim.bo.filetype == "md" or vim.bo.filetype == "txt" or vim.bo.filetype == "rmd" then
-    if vim.fn.wordcount().visual_words == 1 then
-      return tostring(vim.fn.wordcount().visual_words) .. " word"
-    elseif not (vim.fn.wordcount().visual_words == nil) then
-      return tostring(vim.fn.wordcount().visual_words) .. " words"
-    else
-      return tostring(vim.fn.wordcount().words) .. " words"
-    end
-  else
-    return ""
-  end
-end
-
 local function hide_in_width()
   return vim.fn.winwidth(0) > 80
 end
@@ -80,26 +66,20 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    opts = function(_, opts)
-      table.insert(opts.sections.lualine_x, 2, {})
+    opts = function()
       return {
         options = {
           theme = "dracula",
           icons_enabled = true,
           component_separators = {},
           section_separators = {},
-          disabled_filetypes = { "dashboard", "TelescopePrompt" },
           globalstatus = true,
         },
         sections = {
           lualine_a = { "mode" },
           lualine_b = { branch },
           lualine_c = { "filename", diagnostics },
-          lualine_x = {
-            diff,
-            "encoding",
-            { getWords },
-          },
+          lualine_x = { diff, "encoding" },
           lualine_y = { filetype, venv_env },
           lualine_z = { location },
         },
@@ -111,7 +91,7 @@ return {
           lualine_y = {},
           lualine_z = {},
         },
-        extensions = { "trouble", "nvim-tree", "lazy", "symbols-outline" },
+        extensions = { "trouble", "lazy" },
       }
     end,
   },
@@ -123,7 +103,6 @@ return {
         show_buffer_close_icons = false,
         show_close_icon = false,
         separator_style = { "|" },
-        offsets = { { filetype = "NvimTree", text = "File Explorer", text_align = "center" } },
         show_tab_indicators = true,
       },
     },

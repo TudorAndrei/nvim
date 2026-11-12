@@ -19,15 +19,6 @@ return {
             },
           },
         },
-        lua_ls = {
-          settings = {
-            Lua = {
-              diagnostics = {
-                globals = { "vim" },
-              },
-            },
-          },
-        },
         nixd = {
           settings = {
             nixd = {

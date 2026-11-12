@@ -23,7 +23,6 @@ return {
         "svelte",
         "just",
         "typst",
-        "markdown",
         "tsx",
         "hjson",
         "gleam",
@@ -49,18 +48,7 @@ return {
       highlight = {
         enable = true,
       },
-      rainbow = {
-        enable = true,
-        extended_mode = true,
-        max_file_lines = nil,
-      },
       indent = {
-        enable = true,
-      },
-      refactor = {
-        highlight_definitions = { enable = true },
-      },
-      autotag = {
         enable = true,
       },
     },
