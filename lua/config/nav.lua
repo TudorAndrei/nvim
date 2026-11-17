@@ -14,10 +14,7 @@ function M.move(dir)
     return
   end
 
-  if set("HERDR_PANE_ID") then
-    local herdr = set("HERDR_BIN_PATH") and vim.env.HERDR_BIN_PATH or "herdr"
-    vim.fn.system({ herdr, "pane", "focus", "--direction", dir, "--pane", vim.env.HERDR_PANE_ID })
-  elseif set("TMUX") then
+  if set("TMUX") then
     local at_edge = "#{pane_at_" .. (dir == "down" and "bottom" or dir == "up" and "top" or dir) .. "}"
     vim.fn.system({ "tmux", "if-shell", "-F", at_edge, "", "select-pane " .. tmux_flags[dir] })
   elseif set("REX_BLOCK") then
