@@ -20,6 +20,7 @@ return {
           },
         },
         nixd = {
+          enabled = vim.fn.executable("nixd") == 1,
           settings = {
             nixd = {
               formatting = {
@@ -46,7 +47,6 @@ return {
         jinja_lsp = {},
         clangd = {},
         docker_language_server = {},
-        jsonls = {},
         rust_analyzer = {},
         rumdl = {
           root_dir = function(bufnr, on_dir)
@@ -59,7 +59,6 @@ return {
           filetypes_include = { "jinja" },
         },
         taplo = {},
-        yamlls = {},
         oxlint = {},
         ruff = {
           -- uv workspaces: anchor on the lock at the workspace root, not the member pyproject.toml
