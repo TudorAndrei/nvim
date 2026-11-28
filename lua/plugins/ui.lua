@@ -1,27 +1,6 @@
-local function mysplit(inputstr, sep)
-  if sep == nil then
-    sep = "%s"
-  end
-  local t = {}
-  for str in string.gmatch(inputstr, "([^" .. sep .. "]+)") do
-    table.insert(t, str)
-  end
-  return t
-end
-
 local function venv_env()
-  local venv_prompt = os.getenv("VIRTUAL_ENV_PROMPT")
-  if venv_prompt then
-    return venv_prompt
-  else
-    local venv = os.getenv("VIRTUAL_ENV")
-    if venv then
-      local env = mysplit(venv, "/")
-      return (string.format("(%s)", env[#env]))
-    else
-      return ""
-    end
-  end
+  local venv = os.getenv("VIRTUAL_ENV")
+  return os.getenv("VIRTUAL_ENV_PROMPT") or (venv and ("(%s)"):format(vim.fs.basename(venv))) or ""
 end
 
 local diagnostics = {
